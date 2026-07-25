@@ -4,7 +4,7 @@
 
 ```bash
 uv sync                    # Install dependencies
-pre-commit install         # Install git hooks
+uv run pre-commit install         # Install git hooks
 mkdir -p localdocs/adr     # Create local docs directory
 touch localdocs/worklog.todo.md localdocs/worklog.doing.md localdocs/worklog.done.md
 ```
