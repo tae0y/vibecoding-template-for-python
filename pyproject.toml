@@ -1,12 +1,24 @@
 [project]
-name = "changeme"
+name = "backend"
 version = "0.1.0"
-description = "chageme"
+description = "FastAPI backend skeleton"
 readme = "README.md"
 authors = [
     { name = "tae0y[박태영]", email = "tae0yp@gmail.com" }
 ]
 requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+]
 
 [tool.bandit]
 exclude_dirs = ["tests", "scripts"]
@@ -35,12 +47,13 @@ indent-style = "space"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = "--cov=src/real_estate --cov-report=term-missing --cov-fail-under=80"
+addopts = "--cov=src/app --cov-report=term-missing --cov-fail-under=80"
 
 [tool.coverage.run]
-source = ["src/real_estate"]
+source = ["src/app"]
 branch = true
 
 [tool.coverage.report]
